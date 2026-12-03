@@ -309,6 +309,11 @@ p.lead,.card p,.drow p,.sense p,.statement,.space p,.pillars p,#manifesto p,.aud
 .posdecl{font-weight:600;font-size:clamp(26px,3.2vw,48px);line-height:1.18;letter-spacing:-.025em;max-width:1150px;text-align:left!important}
 .posdecl strong{display:block;margin-top:.6em;color:var(--laranja);font-weight:600}
 .statement.small{font-size:clamp(17px,1.5vw,21px);color:var(--muted);margin-top:0}
+.phr{margin-top:46px;border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:1fr 1.6fr .9fr;gap:22px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.prow b{font-weight:600;font-size:16px}.prow q{font-weight:600;font-size:clamp(18px,1.7vw,24px);letter-spacing:-.015em;color:var(--laranja);quotes:"“" "”"}
+.prow span{color:var(--muted);font-size:15px}.prow.th .mono{color:var(--muted);font-size:11px}
+@media (max-width:820px){.prow{grid-template-columns:1fr;gap:4px}.prow.th{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -676,9 +681,26 @@ p.lead,.card p,.drow p,.sense p,.statement,.space p,.pillars p,#manifesto p,.aud
   </div>
 </section>
 
+<section id="frases">
+  <div class="wrap">
+    <div class="kicker mono">1.12 · Frases por ponto de entrada</div>
+    <h2 class="rv">Uma assinatura, várias <em class="o">portas de entrada.</em></h2>
+    <p class="lead rv">As outras frases criadas no projeto entram como apoio. Cada uma se liga a um momento da rotina do gestor e puxa a Conexa para a memória nessa hora. Todas fecham com a mesma assinatura: Conexa · A especialista em recorrência.</p>
+    <div class="phr">
+      <div class="prow th rv"><span class="mono">Ponto de entrada</span><span class="mono">Frase</span><span class="mono">Onde usar</span></div>
+      <div class="prow rv"><b>Primeiro contato com a marca</b><q>A gente sabe como é viver de mensalidade.</q><span>Landing page e anúncios</span></div>
+      <div class="prow rv"><b>Dia 10, o vencimento</b><q>O dia 10 continua chegando. Só não precisa mais ser o pior dia do mês.</q><span>Site e comercial</span></div>
+      <div class="prow rv"><b>A cobrança tomando o tempo do negócio</b><q>Você não abriu um coworking para virar cobrador.</q><span>Redes sociais</span></div>
+      <div class="prow rv"><b>A planilha que não dá mais conta</b><q>Menos incêndio. Mais previsibilidade.</q><span>Fim do jogo e materiais da ativação</span></div>
+      <div class="prow rv"><b>A relação com quem já é cliente</b><q>Todo mês, com você.</q><span>Peças de relacionamento</span></div>
+      <div class="prow rv"><b>Evento e stand</b><q>Desafie a Nexa!</q><span>Chamada da ativação</span></div>
+    </div>
+  </div>
+</section>
+
 <section id="aplicacoes-voz">
   <div class="wrap">
-    <div class="kicker mono">1.12 · O tom na prática</div>
+    <div class="kicker mono">1.13 · O tom na prática</div>
     <h2 class="rv">Cada canal com um <em class="o">peso diferente.</em></h2>
     <div class="channels">
       <div class="card rv"><span class="mono">Redes sociais</span><h3>Conexão com a rotina</h3><p>"Você não abriu um coworking para virar cobrador."</p></div>
@@ -874,7 +896,7 @@ const NX=[["01_frontal","Frontal","w2 h2"],["17_acenando_com_a_mao_direita","Ace
 $('#bento').innerHTML=NX.map((x,i)=>`<figure class="rv ${x[2]}"><img loading="lazy" src="assets/n${x[0]}.webp" alt="Nexa ${x[1]}"><figcaption>${String(i+1).padStart(2,'0')} · ${x[1]}</figcaption></figure>`).join('');
 
 // companion poses per section
-const POSE={sumario:["17_acenando_com_a_mao_direita","Oi! Eu sou a Nexa. Vou te guiar por aqui."],cap1:["21_apontando_para_frente_animada","Primeiro: quem é a Conexa."],historia:["13_sorriso_empolgado","Dez anos e mais de 2.500 clientes!"],marca:["21_apontando_para_frente_animada","Olha eu aí no símbolo!"],cores:["13_sorriso_empolgado","Clica numa cor pra copiar."],tipografia:["12_pensativa",""],valores:["15_em_pe_de_frente",""],essencia:["10_surpresa","5 de 6 cliques vão para outra empresa?!"],nexa:null,galeria:["22_dancando","Escolhe a sua favorita."],tom:["12_pensativa","Menos jargão, mais rotina."],momentos:["14_sonolenta","Dia 10 de novo?"],assinatura:null,"aplicacoes-voz":["17_acenando_com_a_mao_direita","Todo mês, com você."],cap2:["18_pulando","O que só a gente faz."],diferenciais:["12_pensativa","Aqui quem atende entende de recorrência."],concorrencia:["08_cabeca_inclinada","Esse degrau aí embaixo está livre…"],cap3:["21_apontando_para_frente_animada","Para quem a gente existe."],publico:["06_olhando_levemente_para_cima",""],cap4:["19_sentada_de_pernas_cruzadas",""],atributos:["15_em_pe_de_frente",""],posicionamento:["12_pensativa","A especialista em recorrência. Essa sou eu também."],cap5:["11_cantando",""],proposito:null,cap6:["09_gargalhando_de_boca_aberta","Agora é hora de jogar comigo!"],ativacao:["13_sorriso_empolgado","Bora jogar? ☕"]};
+const POSE={sumario:["17_acenando_com_a_mao_direita","Oi! Eu sou a Nexa. Vou te guiar por aqui."],cap1:["21_apontando_para_frente_animada","Primeiro: quem é a Conexa."],historia:["13_sorriso_empolgado","Dez anos e mais de 2.500 clientes!"],marca:["21_apontando_para_frente_animada","Olha eu aí no símbolo!"],cores:["13_sorriso_empolgado","Clica numa cor pra copiar."],tipografia:["12_pensativa",""],valores:["15_em_pe_de_frente",""],essencia:["10_surpresa","5 de 6 cliques vão para outra empresa?!"],nexa:null,galeria:["22_dancando","Escolhe a sua favorita."],tom:["12_pensativa","Menos jargão, mais rotina."],momentos:["14_sonolenta","Dia 10 de novo?"],assinatura:null,frases:["21_apontando_para_frente_animada","Cada frase abre uma porta."],"aplicacoes-voz":["17_acenando_com_a_mao_direita","Todo mês, com você."],cap2:["18_pulando","O que só a gente faz."],diferenciais:["12_pensativa","Aqui quem atende entende de recorrência."],concorrencia:["08_cabeca_inclinada","Esse degrau aí embaixo está livre…"],cap3:["21_apontando_para_frente_animada","Para quem a gente existe."],publico:["06_olhando_levemente_para_cima",""],cap4:["19_sentada_de_pernas_cruzadas",""],atributos:["15_em_pe_de_frente",""],posicionamento:["12_pensativa","A especialista em recorrência. Essa sou eu também."],cap5:["11_cantando",""],proposito:null,cap6:["09_gargalhando_de_boca_aberta","Agora é hora de jogar comigo!"],ativacao:["13_sorriso_empolgado","Bora jogar? ☕"]};
 const comp=$('#companion'),cimg=$('#cimg'),bub=$('#bubble');let cur='',bt;
 function setPose(id){const p=POSE[id];if(p===undefined)return;if(p===null){comp.classList.remove('on');cur=id;return}comp.classList.add('on');if(cur===id)return;cur=id;cimg.classList.add('swap');setTimeout(()=>{cimg.src='assets/n'+p[0]+'.webp';cimg.classList.remove('swap')},180);clearTimeout(bt);comp.classList.remove('talk');if(p[1]){setTimeout(()=>{bub.textContent=p[1];comp.classList.add('talk')},400);bt=setTimeout(()=>comp.classList.remove('talk'),4200)}}
 
